@@ -1,14 +1,17 @@
+// @ts-expect-error Wrangler imports HTML as text
+import page from './index.html'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 
 const origin = 'https://yarofale.github.io'
 const app = new Hono<{Bindings:{DB:D1Database}}>()
+app.get('/', c => c.html(page))
 app.use('/api/*', cors({origin, allowMethods:['GET','POST','OPTIONS'],allowHeaders:['X-Hug']}))
 app.get('/api/health', c => c.json({ok:true}))
 
 app.on(['GET','POST'], '/api/hugs', async c => {
   const write = c.req.method === 'POST'
-  if (write && (c.req.header('Origin') !== origin || c.req.header('X-Hug') !== '1'))
+  if (write && (![origin,new URL(c.req.url).origin].includes(c.req.header('Origin') || '') || c.req.header('X-Hug') !== '1'))
     return c.json({error:'Forbidden'},403)
 
   const db = c.env.DB

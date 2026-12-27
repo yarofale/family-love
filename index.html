@@ -22,6 +22,13 @@ dialog{background:#f7f3eb;color:inherit;border:none;width:min(92%,480px);padding
 dialog::backdrop{background:#102532ab;backdrop-filter:blur(5px)}
 h2{font:italic 34px Georgia;margin:0;color:#925233}
 dialog p,form{margin-top:1em}
+
+#reply{font:15px/1.5 -apple-system,Arial,sans-serif;margin-top:-12px}
+#reply button{background:transparent;color:#884525;border:1px solid #b88a69;margin-bottom:10px}
+#reply button:disabled{opacity:.65}
+#reply [role=status]{color:#884525;min-height:1.5em}
+main:has(#reply:not([hidden])){gap:clamp(18px,2.6svh,30px)}
+main:has(#reply:not([hidden])) svg{height:clamp(175px,27svh,320px)}
 </style>
 <main>
 <header>Моей семье</header>
@@ -44,6 +51,11 @@ dialog p,form{margin-top:1em}
 </svg>
 <p>Лера, Алиса, Кира и Марси.<br>Где бы я ни был, мне хочется домой.<br>Потому что там вы.</p>
 <button onclick="document.querySelector('dialog').showModal()">Прочитать моё письмо <span aria-hidden="true">→</span></button>
+<section id="reply" hidden>
+<button type="button" disabled>Обнять в ответ <span aria-hidden="true">♡</span></button>
+<div id="count"></div>
+<div role="status"></div>
+</section>
 </main>
 <dialog aria-labelledby="title">
 <h2 id="title">Родные мои,</h2>
@@ -54,17 +66,29 @@ dialog p,form{margin-top:1em}
 <form method="dialog"><button>Закрыть письмо</button></form>
 </dialog>
 </html>
-<section id="reply" hidden style="text-align:center;padding:0 20px 40px">
-<button type="button">Обнять в ответ</button>
-<p aria-live="polite"></p>
-</section>
 <script type="module">
-const api = ''
+const pagesApi = ''
+const api = location.hostname === 'yarofale.github.io' ? pagesApi : location.origin
 const reply = document.querySelector('#reply')
 const button = reply.querySelector('button')
-const status = reply.querySelector('p')
+const status = reply.querySelector('[role=status]')
+const count = reply.querySelector('#count')
+let total
+let busy = false
+let timer
+function message(text) {
+  clearTimeout(timer)
+  status.textContent = text
+  timer = setTimeout(() => status.textContent = '', 7000)
+}
 async function hugs(send = false) {
-  button.disabled = true
+  if (busy && !send) return
+  const request = Symbol()
+  busy = request
+  if (send) {
+    button.disabled = true
+    message('Отправляю…')
+  }
   try {
     const response = await fetch(api + '/api/hugs', {
       method: send ? 'POST' : 'GET',
@@ -72,18 +96,30 @@ async function hugs(send = false) {
       signal: AbortSignal.timeout(8000)
     })
     if (!response.ok) throw Error()
-    const {total, accepted} = await response.json()
-    if (!Number.isSafeInteger(total)) throw Error()
-    reply.hidden = false
-    status.textContent = (send ? (accepted ? 'Спасибо! ' : 'Подожди пять секунд. ') : '') + 'Всего объятий — ' + total
-    if (accepted && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    const data = await response.json()
+    if (busy !== request) return
+    if (!Number.isSafeInteger(data.total)) throw Error()
+    const received = !send && data.total > total
+    total = data.total
+    count.textContent = 'Всего объятий — ' + total
+    if (send) message(data.accepted ? 'Спасибо, обнимаю тебя!' : 'Ещё раз можно через 5 секунд')
+    if (received) message('Кто-то обнял в ответ!')
+    if ((received || data.accepted) && !matchMedia('(prefers-reduced-motion: reduce)').matches)
       button.animate({transform:['scale(1)','scale(1.06)','scale(1)']},450)
   } catch {
-    status.textContent = 'Не удалось проверить счётчик. Попробуй позже.'
+    if (busy === request) message(send ? 'Не удалось подтвердить отправку' : 'Счётчик временно недоступен')
   } finally {
-    button.disabled = false
+    if (busy === request) {
+      busy = false
+      button.disabled = false
+    }
   }
 }
-button.onclick = () => hugs(true)
-if (api) hugs()
+if (api && api !== 'null') {
+  reply.hidden = false
+  button.onclick = () => hugs(true)
+  hugs()
+  setInterval(() => { if (!document.hidden) hugs() }, 20000)
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) hugs() })
+}
 </script>
