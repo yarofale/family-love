@@ -2,63 +2,55 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffe4df">
-<title>Любим вас • Семейная открытка</title>
+<meta name="theme-color" content="#f7f3eb">
+<title>Моей семье — личное письмо</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#ffe4df;color:#561e28;font:17px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;text-align:center}
-main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(15px,2.6svh,34px);padding: max(28px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));background:radial-gradient(ellipse,#fff1dc,transparent 69%)}
-small{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
-h1{font: bold clamp(49px,15vw,96px)/.94 Georgia,serif;letter-spacing:-.06em;margin:0}
-em{color:#cd263e}
-svg{width:min(94vw,47svh,470px);overflow:visible}
-p{margin:0;letter-spacing:-.025em;font-size:clamp(16px,4.6vw,21px)}
-button{border:none;background:#ce243e;color:white;font-family:inherit;font-weight:600;font-size:17px;border-radius:50px;padding:18px 32px;cursor:pointer;box-shadow:0 5px #931831;transition:transform .2s}
-button:active{transform:translateY(4px);box-shadow:none}
-dialog{background:#fff6e8;border:none;border-radius:32px;width:min(90vw,390px);padding:36px 22px;color:inherit}
-dialog::backdrop{background:#40131d88;backdrop-filter:blur(6px)}
-h2{font:italic bold 38px Georgia;margin:0 0 16px;color:#cd263e}
-dialog button{margin:25px 0 6px}
-@media(prefers-reduced-motion:no-preference){#heart{transform-origin:200px 220px;animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.055)}}}
+body{margin:0;background:#f7f3eb;color:#182e39;font:18px/1.5 Georgia,'Times New Roman',serif}
+main{max-width:860px;margin:auto;text-align:center;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3.6svh,42px);padding:max(30px,env(safe-area-inset-top)) 20px max(32px,env(safe-area-inset-bottom))}
+header{font:600 11px -apple-system,Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#88512f;display:flex;align-items:center;gap:18px}
+header:before,header:after{content:'';width:36px;border-top:1px solid #bd9979}
+h1{font:normal clamp(43px,12.3vw,82px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:0}
+em{color:#925233}
+svg{display:block;width:100%;height:clamp(200px,33svh,370px);border-radius:50% 50% 2px 2px / 34% 34% 2px 2px}
+p{margin:0}
+main p{font-size:clamp(17px,4.6vw,22px)}
+button{display:inline-flex;gap:16px;align-items:center;border:none;border-radius:4px;background:#182e39;color:#fffaf1;font:500 16px -apple-system,Arial,sans-serif;padding:17px 26px;cursor:pointer}
+button:hover{background:#324b55}
+span{font-size:21px;line-height:1}
+dialog{background:#f7f3eb;color:inherit;border:none;width:min(92%,480px);padding:clamp(22px,6vw,42px);border-radius:5px}
+dialog::backdrop{background:#102532ab;backdrop-filter:blur(5px)}
+h2{font:italic 34px Georgia;margin:0;color:#925233}
+dialog p,form{margin-top:1em}
 </style>
 <main>
-<small>♥ &nbsp; Нашей семье &nbsp; ♥</small>
-<h1>Любим вас<br><em>всем сердцем</em></h1>
-<svg viewBox="0 0 400 306" role="img" aria-label="Рисованный щенок обнимает большое красное сердце">
+<header>Моей семье</header>
+<h1>Я люблю вас<br><em>всем сердцем</em></h1>
+<svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Солнце садится за горы и отражается в тихой воде">
 <defs>
-<path id="star" d="M0 -20Q2 -2 14 0Q2 2 0 20Q-2 2 -14 0Q-2 -2 0 -20" fill="#e99b23"/>
-<path id="love" d="M0 14C-6 7 -24 -4 -14 -14Q-6 -20 0 -9Q9 -21 16 -12C23 -3 8 8 0 14" fill="#e73047"/>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#849eab"/><stop offset=".52" stop-color="#f2c49d"/><stop offset=".7" stop-color="#ffdfaa"/><stop offset="1" stop-color="#527887"/></linearGradient>
+<filter id="paper"><feTurbulence baseFrequency=".53" numOctaves="3" stitchTiles="stitch"/></filter>
 </defs>
-<use href="#star" transform="translate(56 141) rotate(-12)"/>
-<use href="#star" transform="translate(342 55)"/>
-<use href="#star" transform="translate(315 227) scale(.75)"/>
-<use href="#love" transform="translate(83 54) rotate(-22) scale(1.22)"/>
-<use href="#love" transform="translate(354 150) rotate(23)"/>
-<use href="#love" transform="translate(82 222) rotate(-14) scale(.6)"/>
-<ellipse cx="200" cy="285" rx="108" ry="11" fill="#f5bec0"/>
-<g stroke="#492128" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#fff6df">
-<path d="M121 261Q100 180 159 142H245Q304 198 277 263Z"/>
-<g transform="rotate(-7 200 100)">
-<path d="M139 52C96 11 56 135 93 145Q124 154 149 85M260 52C308 8 344 140 304 145Q272 147 252 86" fill="#ad582f"/>
-<path d="M182 31Q161 4 198 20Q222 -2 214 25C280 28 270 84 286 112C307 201 92 202 114 111C125 75 125 41 182 31Z"/>
-<path d="M233 48C276 61 265 128 233 119S191 53 233 48" fill="#d88142" stroke="none"/>
-<g fill="#492128"><ellipse cx="163" cy="92" rx="6" ry="9"/><ellipse cx="234" cy="92" rx="6" ry="9"/>
-<path d="M186 114C185 106 215 106 214 114Q202 134 186 114Z"/></g>
-<path d="M187 133Q199 170 213 133" fill="#ff8997"/>
-<path d="M200 121Q194 141 177 129M200 121Q206 141 223 129" fill="none"/>
-<path d="M143 112h10m94 0h10" stroke="#ffa09a" stroke-width="10"/>
-</g>
-<path id="heart" d="M200 291C173 269 89 222 124 172C141 148 178 149 200 180C230 134 291 157 285 199C280 235 231 270 200 291Z" fill="#ed3248"/>
-<path d="M135 188Q141 174 155 173" stroke="#ff9b97" stroke-width="8"/>
-<path d="M112 207C85 236 131 268 150 243C169 220 127 189 112 207ZM288 207C315 236 269 268 250 243C231 220 273 189 288 207Z"/>
-<path d="M135 252l-2 -9m14 3l-5 -9m123 15l2 -9m-14 3l5 -9" stroke-width="3"/>
-</g></svg>
-<p><strong>Лера, Алиса и Кира,</strong><br>как же мы вас любим!<br>И тебя, наша собака Марси, тоже!</p>
-<button onclick="document.querySelector('dialog').showModal()">Открыть письмо &nbsp; ♡</button>
+<path fill="url(#sky)" d="M0 0H800V440H0Z"/>
+<circle cx="429" cy="192" r="60" fill="#fff0c1"/>
+<path fill="#b69c90" d="M0 180L120 142 183 173 231 160 314 211 343 204 408 234 501 196 520 198 611 147 692 188 800 100V286H0"/>
+<path fill="#78848a" d="M0 153L85 176 153 169 247 219 295 225 414 275 531 220 582 215 701 153 800 133V287H0"/>
+<path fill="#455f6a" d="M0 177Q110 199 199 245L290 260 373 288H0M800 172L699 210 647 219 586 250 463 287H800"/>
+<path fill="#213e4b" d="M0 211L90 234 155 272 246 296H0M800 220L756 231 688 268 556 298H800"/>
+<path fill="#fff0c1" d="M397 288h68l-55 6 44 2-70 5 96 4-73 4 45 3-69 6 84 1-59 6 49 3-81 8 97 2-72 6 51 4-49 7 76 4-100 6 67 3-31 7 27 1-24 10 8-10-55-4 45-5-66-6 65-8-32-4 29-7-79-3 68-9-30-3 44-5-66-4 43-5-17-4 48-5-47-6 36-5Z"/>
+<path fill="#152f39" d="M0 324L118 353 166 380 279 409 358 440H0M800 340L704 367 660 395 539 440H800"/>
+<path fill="none" stroke="#243e47" stroke-width="3" stroke-linecap="round" d="M264 132q13 -2 21 7 4 -12 17 -16m-4 -26q10 0 15 7 4 -8 14 -9m5 53q7 0 11 5 4 -7 10 -8"/>
+<path filter="url(#paper)" opacity=".24" d="M0 0H800V440H0Z"/>
+</svg>
+<p>Лера, Алиса, Кира и Марси.<br>Где бы я ни был, мне хочется домой.<br>Потому что там вы.</p>
+<button onclick="document.querySelector('dialog').showModal()">Прочитать моё письмо <span aria-hidden="true">→</span></button>
 </main>
 <dialog aria-labelledby="title">
-<h2 id="title">Родные наши!</h2>
-<p>Любим, когда все дома. Когда на кухне смеются, в прихожей тесно от обуви, а под столом кто-то тихонько кладёт мордочку на колени.<br><br>Лера, Алиса, Кира, обнимаем вас крепко-крепко. Марси, а тебе ещё и почешем за ушком!</p>
-<form method="dialog"><button>Обнять в ответ &nbsp; ♥</button></form>
+<h2 id="title">Родные мои,</h2>
+<p>иногда я открываю дверь, слышу ваши голоса и стук лап по полу. И в эту секунду понимаю, как же мне повезло.</p>
+<p>Лера, Алиса, Кира, я люблю вас. Хочу чаще говорить вам об этом просто так, посреди самого обычного дня.</p>
+<p>Марси, моя любимая собака, я и тебя люблю. Особенно когда ты кладёшь морду мне на колени и ждёшь, пока я отложу телефон.</p>
+<p><em>Крепко вас обнимаю.</em></p>
+<form method="dialog"><button>Закрыть письмо</button></form>
 </dialog>
 </html>
