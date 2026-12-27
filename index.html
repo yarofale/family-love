@@ -54,3 +54,36 @@ dialog p,form{margin-top:1em}
 <form method="dialog"><button>Закрыть письмо</button></form>
 </dialog>
 </html>
+<section id="reply" hidden style="text-align:center;padding:0 20px 40px">
+<button type="button">Обнять в ответ</button>
+<p aria-live="polite"></p>
+</section>
+<script type="module">
+const api = ''
+const reply = document.querySelector('#reply')
+const button = reply.querySelector('button')
+const status = reply.querySelector('p')
+async function hugs(send = false) {
+  button.disabled = true
+  try {
+    const response = await fetch(api + '/api/hugs', {
+      method: send ? 'POST' : 'GET',
+      headers: send ? {'X-Hug':'1'} : {},
+      signal: AbortSignal.timeout(8000)
+    })
+    if (!response.ok) throw Error()
+    const {total, accepted} = await response.json()
+    if (!Number.isSafeInteger(total)) throw Error()
+    reply.hidden = false
+    status.textContent = (send ? (accepted ? 'Спасибо! ' : 'Подожди пять секунд. ') : '') + 'Всего объятий — ' + total
+    if (accepted && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      button.animate({transform:['scale(1)','scale(1.06)','scale(1)']},450)
+  } catch {
+    status.textContent = 'Не удалось проверить счётчик. Попробуй позже.'
+  } finally {
+    button.disabled = false
+  }
+}
+button.onclick = () => hugs(true)
+if (api) hugs()
+</script>
