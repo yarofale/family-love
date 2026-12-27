@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe4df">
+<title>Любим вас • Семейная открытка</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#ffe4df;color:#561e28;font:17px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;text-align:center}
+main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(15px,2.6svh,34px);padding: max(28px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));background:radial-gradient(ellipse,#fff1dc,transparent 69%)}
+small{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+h1{font: bold clamp(49px,15vw,96px)/.94 Georgia,serif;letter-spacing:-.06em;margin:0}
+em{color:#cd263e}
+svg{width:min(94vw,47svh,470px);overflow:visible}
+p{margin:0;letter-spacing:-.025em;font-size:clamp(16px,4.6vw,21px)}
+button{border:none;background:#ce243e;color:white;font-family:inherit;font-weight:600;font-size:17px;border-radius:50px;padding:18px 32px;cursor:pointer;box-shadow:0 5px #931831;transition:transform .2s}
+button:active{transform:translateY(4px);box-shadow:none}
+dialog{background:#fff6e8;border:none;border-radius:32px;width:min(90vw,390px);padding:36px 22px;color:inherit}
+dialog::backdrop{background:#40131d88;backdrop-filter:blur(6px)}
+h2{font:italic bold 38px Georgia;margin:0 0 16px;color:#cd263e}
+dialog button{margin:25px 0 6px}
+@media(prefers-reduced-motion:no-preference){#heart{transform-origin:200px 220px;animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.055)}}}
+</style>
+<main>
+<small>♥ &nbsp; Нашей семье &nbsp; ♥</small>
+<h1>Любим вас<br><em>всем сердцем</em></h1>
+<svg viewBox="0 0 400 306" role="img" aria-label="Рисованный щенок обнимает большое красное сердце">
+<defs>
+<path id="star" d="M0 -20Q2 -2 14 0Q2 2 0 20Q-2 2 -14 0Q-2 -2 0 -20" fill="#e99b23"/>
+<path id="love" d="M0 14C-6 7 -24 -4 -14 -14Q-6 -20 0 -9Q9 -21 16 -12C23 -3 8 8 0 14" fill="#e73047"/>
+</defs>
+<use href="#star" transform="translate(56 141) rotate(-12)"/>
+<use href="#star" transform="translate(342 55)"/>
+<use href="#star" transform="translate(315 227) scale(.75)"/>
+<use href="#love" transform="translate(83 54) rotate(-22) scale(1.22)"/>
+<use href="#love" transform="translate(354 150) rotate(23)"/>
+<use href="#love" transform="translate(82 222) rotate(-14) scale(.6)"/>
+<ellipse cx="200" cy="285" rx="108" ry="11" fill="#f5bec0"/>
+<g stroke="#492128" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#fff6df">
+<path d="M121 261Q100 180 159 142H245Q304 198 277 263Z"/>
+<g transform="rotate(-7 200 100)">
+<path d="M139 52C96 11 56 135 93 145Q124 154 149 85M260 52C308 8 344 140 304 145Q272 147 252 86" fill="#ad582f"/>
+<path d="M182 31Q161 4 198 20Q222 -2 214 25C280 28 270 84 286 112C307 201 92 202 114 111C125 75 125 41 182 31Z"/>
+<path d="M233 48C276 61 265 128 233 119S191 53 233 48" fill="#d88142" stroke="none"/>
+<g fill="#492128"><ellipse cx="163" cy="92" rx="6" ry="9"/><ellipse cx="234" cy="92" rx="6" ry="9"/>
+<path d="M186 114C185 106 215 106 214 114Q202 134 186 114Z"/></g>
+<path d="M187 133Q199 170 213 133" fill="#ff8997"/>
+<path d="M200 121Q194 141 177 129M200 121Q206 141 223 129" fill="none"/>
+<path d="M143 112h10m94 0h10" stroke="#ffa09a" stroke-width="10"/>
+</g>
+<path id="heart" d="M200 291C173 269 89 222 124 172C141 148 178 149 200 180C230 134 291 157 285 199C280 235 231 270 200 291Z" fill="#ed3248"/>
+<path d="M135 188Q141 174 155 173" stroke="#ff9b97" stroke-width="8"/>
+<path d="M112 207C85 236 131 268 150 243C169 220 127 189 112 207ZM288 207C315 236 269 268 250 243C231 220 273 189 288 207Z"/>
+<path d="M135 252l-2 -9m14 3l-5 -9m123 15l2 -9m-14 3l5 -9" stroke-width="3"/>
+</g></svg>
+<p><strong>Лера, Алиса и Кира,</strong><br>как же мы вас любим!<br>И тебя, наша собака Марси, тоже!</p>
+<button onclick="document.querySelector('dialog').showModal()">Открыть письмо &nbsp; ♡</button>
+</main>
+<dialog aria-labelledby="title">
+<h2 id="title">Родные наши!</h2>
+<p>Любим, когда все дома. Когда на кухне смеются, в прихожей тесно от обуви, а под столом кто-то тихонько кладёт мордочку на колени.<br><br>Лера, Алиса, Кира, обнимаем вас крепко-крепко. Марси, а тебе ещё и почешем за ушком!</p>
+<form method="dialog"><button>Обнять в ответ &nbsp; ♥</button></form>
+</dialog>
+</html>
